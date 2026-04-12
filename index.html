@@ -1,10 +1,62 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Index</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaurya — Developer & Designer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+        h1 { font-size: 3rem; font-weight: 700; margin-bottom: 0.5rem; }
+        p { font-size: 1.1rem; color: #aaaaaa; margin-bottom: 2rem; }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .skill {
+            border: 1px solid #333;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+        .cta {
+            background: #ffffff;
+            color: #000000;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .cta:hover { background: #dddddd; }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Praxis Shaurya!</h1>
-    <p>This is the index page.</p>
+    <h1>Hi, I'm Shaurya.</h1>
+    <p>Developer · Designer · Educator</p>
+    <div class="skills">
+        <span class="skill">Python Automation</span>
+        <span class="skill">Data Cleaning</span>
+        <span class="skill">Graphic Design</span>
+        <span class="skill">Educational Content</span>
+        <span class="skill">Godot Game Dev</span>
+        <span class="skill">Guitar</span>
+    </div>
+    <a class="cta" href="mailto:shauryadubey23693@gmail.com">Work With Me</a>
 </body>
 </html>
