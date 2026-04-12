@@ -34,6 +34,12 @@
             font-size: 0.9rem;
             color: #cccccc;
         }
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
         .cta {
             background: #ffffff;
             color: #000000;
@@ -44,6 +50,16 @@
             font-size: 1rem;
         }
         .cta:hover { background: #dddddd; }
+        .social-link {
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .social-link:hover { background: #1a1a1a; }
     </style>
 </head>
 <body>
@@ -57,6 +73,9 @@
         <span class="skill">Godot Game Dev</span>
         <span class="skill">Guitar</span>
     </div>
-    <a class="cta" href="mailto:shauryadubey23693@gmail.com">Work With Me</a>
+    <div class="buttons">
+        <a class="cta" href="mailto:shauryadubey23693@gmail.com">Work With Me</a>
+        <a class="social-link" href="https://youtube.com/@shaurya-_--" target="_blank">YouTube</a>
+    </div>
 </body>
 </html>
