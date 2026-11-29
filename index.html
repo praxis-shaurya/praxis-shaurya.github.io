@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaurya Dubey · शौर्य</title>
+<meta name="description" content="Shaurya Dubey — I build things: games, robots, research. Bareilly, India.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Doto:wght@900&family=Inter+Tight:wght@400;500;800&family=Noto+Sans+Devanagari:wght@700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/sd.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= DEVICE ================= -->
+  <div class="device">
+    <span class="tape t1">proto · rev 3</span><span class="tape t2" id="solvedTape">solved ✦ welcome, builder</span>
+    <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+    <div class="strip">
+      <span class="lockup"><i class="led on blink"></i>SHAURYA <span class="deva">शौर्य</span></span>
+      <span class="mono coords">SD-007 · S/N 5064 · 28.36°N 79.43°E</span>
+    </div>
+    <div class="screen"><canvas id="dm" aria-label="Dot-matrix display. Click it to send a shockwave."></canvas><div class="flash" id="flash"></div></div>
+    <div class="caption"><span class="mono" id="cap">builder · bareilly, india</span><span class="mono" id="hint">press the yellow one</span></div>
+
+    <div class="controls">
+      <div class="knobwrap">
+        <span class="marker m1">turn me ↓</span>
+        <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Display mode" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" data-hot><div class="rot snap" id="rot"><i class="ind"></i></div></div>
+        <div class="modes" id="modes">
+          <button data-m="0"><i class="led"></i>NAME</button>
+          <button data-m="1"><i class="led"></i>TIME</button>
+          <button data-m="2"><i class="led"></i>NOW</button>
+          <button data-m="3"><i class="led"></i>HI</button>
+        </div>
+      </div>
+      <div class="toggles">
+        <button class="tog" id="tLight" aria-pressed="false"><span class="top mono"><i class="led"></i>Light</span><span class="slot"><i class="lever"></i></span></button>
+        <button class="tog" id="tSound" aria-pressed="true"><span class="top mono"><i class="led"></i>Sound</span><span class="slot"><i class="lever"></i></span></button>
+      </div>
+      <div class="pushwrap" style="position:relative">
+        <button class="push" id="push" aria-label="Switch the name between English and Hindi"></button><span class="mono langlbl"><span id="lEn" class="on">ENG</span> ⇄ <span id="lHi" class="deva">हिंदी</span></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="intro">I build things. <span>Games, robots, research, and <span class="egg" data-i="0">what</span> starts as a side project but refuses to stay small.</span></p>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <h2><i class="led on"></i>WORK</h2>
+    <ul class="list">
+      <li><a class="row" href="gym.html"><span class="no">01</span><span class="n">Gym energy module</span><span class="tag hot">Page runs on you →</span><i class="led"></i><span class="d">A 3D-printed retrofit <span class="egg" data-i="1">I</span> designed to turn gym machines into generators. State winner.</span></a></li>
+      <li><a class="row" href="https://github.com/praxis-shaurya/passive-cooling-tiles" target="_blank" rel="noopener"><span class="no">02</span><span class="n">Biomimetic cooling tiles</span><span class="tag">Research</span><i class="led"></i><span class="d">Buildings <span class="egg" data-i="2">cannot</span> cool themselves. Termite mound, Namib beetle and lotus leaf shapes, tested to <span class="egg" data-i="3">create</span> cooler ones.</span></a></li>
+      <li><a class="row" href="https://github.com/praxis-shaurya/open-bristl" target="_blank" rel="noopener"><span class="no">03</span><span class="n">Open Bristl</span><span class="tag">Robotics</span><i class="led"></i><span class="d">An ESP8266 robot vacuum <span class="egg" data-i="4">I</span> built with cliff sensors and a radial blower.</span></a></li>
+      <li><a class="row" href="https://github.com/praxis-shaurya" target="_blank" rel="noopener"><span class="no">04</span><span class="n">stick-fix</span><span class="tag">Open source</span><i class="led"></i><span class="d">Software that fixes gamepad stick drift, so your sticks <span class="egg" data-i="5">do</span> what you tell them.</span></a></li>
+      <li><a class="row" href="https://shauryadoesstuff.substack.com" target="_blank" rel="noopener"><span class="no">05</span><span class="n">Shaurya Does Stuff</span><span class="tag">Writing</span><i class="led"></i><span class="d">A weekly newsletter on building things: the process, <span class="egg" data-i="6">not</span> just the results.</span></a></li>
+    </ul>
+  </section>
+
+  <!-- ================= LOG ================= -->
+  <!-- Filled automatically from posts.json, which a GitHub Action refreshes every 6 hours. -->
+  <section id="log">
+    <h2><i class="led on"></i>LOG</h2>
+    <ul class="list" id="logList">
+      <li><a class="row" href="https://shauryadoesstuff.substack.com" target="_blank" rel="noopener"><span class="no">→</span><span class="n">Read the newsletter</span><span class="tag">Substack</span><i class="led"></i><span class="d">Weekly notes on building things.</span></a></li>
+    </ul>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about">
+    <h2><i class="led on"></i>ABOUT</h2>
+    <p>Class 11, running the JEE loop while shipping projects across software, robotics and independent research. I work best when there's no documentation and the only way to <span class="egg" data-i="7">understand</span> something is to write the rules myself.</p>
+    <p class="also">Off the bench: <b>athletics</b>, <b>guitar</b> and <b>writing</b>, the kind with plots, not just newsletters.</p>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section>
+    <h2><i class="led on"></i>CONTACT</h2>
+    <div class="keys">
+      <a class="key" href="mailto:shauryadubey23693@gmail.com"><b>MAIL</b><span>Email</span></a>
+      <a class="key" href="https://github.com/praxis-shaurya" target="_blank" rel="noopener"><b>CODE</b><span>GitHub</span></a>
+      <a class="key" href="https://youtube.com/@shaurya-_-" target="_blank" rel="noopener"><b>YT</b><span>YouTube</span></a>
+      <a class="key" href="https://shauryadoesstuff.substack.com" target="_blank" rel="noopener"><b>SUB</b><span>Substack</span></a>
+    </div>
+  </section>
+
+  <footer class="mono"><span>SD-007 · made by hand in Bareilly</span><span>There's a phrase hidden on this page. I live by it.</span></footer>
+</div>
+
+<script src="assets/js/sd.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

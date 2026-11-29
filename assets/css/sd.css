@@ -1,0 +1,87 @@
+/* SD-007 — shared styles. Every page links this first.
+   Colours, fonts, device shell, LEDs, switches, knob, push button, keycaps, cursor. */
+:root{
+  --page:#0a0a0a; --body:#141414; --edge:#242424; --ink:#f2f2f2; --dim:#8a8a8a; --faint:#262626;
+  --acc:#ffd60a; --acc-deep:#a88a00; --acc-text:#ffd60a;
+  --cap:#1b1b1b; --cap-edge:#000; --lever:#dcdcdc; --tape:rgba(236,226,196,.92); --tape-ink:#3a3426;
+  --mono:"Space Mono",ui-monospace,monospace; --sans:"Inter Tight",system-ui,sans-serif;
+  --dot:"Doto",monospace; --hand:"Caveat",cursive; --deva:"Noto Sans Devanagari",sans-serif;
+}
+body.light{
+  --page:#e3e3df; --body:#f4f4f1; --edge:#cfcfca; --ink:#141414; --dim:#6b6b66; --faint:#d6d6d1;
+  --acc-text:#8a6d00; --cap:#fbfbf9; --cap-edge:#c2c2bc; --lever:#262626;
+}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+@media (pointer:fine){ body,a,button,canvas{cursor:none} }
+::selection{background:var(--acc);color:#111}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.mono{font:11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.wrap{max-width:900px;margin:0 auto;padding:40px 24px 60px}
+.deva{font-family:var(--deva);font-weight:700;letter-spacing:0;text-transform:none}
+
+/* ---------- device shell ---------- */
+.device{background:var(--body);border:1px solid var(--edge);border-radius:28px;padding:18px 22px 26px;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -30px rgba(0,0,0,.6);transition:background .35s,border-color .35s}
+.device::after{content:"";position:absolute;left:40px;right:40px;bottom:0;height:6px;border-radius:3px 3px 0 0;
+  background:repeating-linear-gradient(-45deg,var(--acc) 0 7px,#111 7px 14px);opacity:.9}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--faint);box-shadow:inset 0 0 0 1px var(--edge)}
+.screw::after{content:"";position:absolute;left:1.5px;right:1.5px;top:4px;height:1px;background:var(--edge);transform:rotate(35deg)}
+.s1{left:12px;top:12px}.s2{right:12px;top:12px}.s3{left:12px;bottom:14px}.s4{right:12px;bottom:14px}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 10px 12px}
+.lockup{display:flex;align-items:baseline;gap:10px;font:500 13px/1 var(--sans);letter-spacing:.14em}
+.lockup .deva{font-size:15px;color:var(--acc-text)}
+.led{width:7px;height:7px;border-radius:50%;background:var(--faint);display:inline-block;flex:none;transition:background .15s,box-shadow .15s}
+.led.on{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.blink{animation:blink 1.6s steps(1) infinite} @keyframes blink{50%{opacity:.15}}
+.screen{background:#050505;border-radius:14px;padding:6px;box-shadow:inset 0 0 0 1px #000,inset 0 2px 10px rgba(0,0,0,.8);position:relative;overflow:hidden}
+.screen canvas{display:block;width:100%;touch-action:pan-y}
+.flash{position:absolute;inset:0;background:var(--acc);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.caption{display:flex;justify-content:space-between;gap:12px;padding:10px 10px 0}
+
+/* raw-lab bits */
+.tape{position:absolute;font:600 17px/1 var(--hand);color:var(--tape-ink);background:var(--tape);padding:6px 12px 5px;
+  box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:2;pointer-events:none;
+  clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 45%)}
+.marker{position:absolute;font:600 20px/1 var(--hand);color:var(--acc-text);pointer-events:none;white-space:nowrap}
+
+/* ---------- controls ---------- */
+.knob{width:72px;height:72px;border-radius:50%;position:relative;touch-action:none;flex:none;
+  background:radial-gradient(circle at 35% 30%,#3a3a3a,#141414 70%);box-shadow:0 2px 0 #000,0 0 0 5px var(--faint),0 6px 14px rgba(0,0,0,.45)}
+body.light .knob{background:radial-gradient(circle at 35% 30%,#fff,#d4d4cf 75%);box-shadow:0 2px 0 #b8b8b2,0 0 0 5px var(--faint),0 6px 14px rgba(0,0,0,.15)}
+.knob .rot{position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.05) 0 3deg,transparent 3deg 10deg)}
+.knob .rot.snap{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.knob .ind{position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--acc)}
+.slot{width:28px;height:50px;border-radius:14px;background:#050505;position:relative;box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
+body.light .slot{background:#cdcdc8;box-shadow:inset 0 2px 5px rgba(0,0,0,.2)}
+.lever{position:absolute;left:4px;width:20px;height:20px;border-radius:50%;top:26px;background:var(--lever);
+  transition:top .14s cubic-bezier(.3,1.8,.5,1);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.tog{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tog .top{display:flex;align-items:center;gap:6px}
+.tog[aria-pressed=true] .lever{top:4px}
+.push{width:62px;height:62px;border-radius:50%;background:var(--acc);position:relative;flex:none;touch-action:none;
+  box-shadow:0 6px 0 var(--acc-deep),0 0 0 5px var(--faint),0 10px 20px rgba(255,214,10,.18);transition:transform .06s,box-shadow .06s}
+.push::after{content:"";position:absolute;inset:16px;border-radius:50%;border:2px solid rgba(0,0,0,.25)}
+.push.down{transform:translateY(5px);box-shadow:0 1px 0 var(--acc-deep),0 0 0 5px var(--faint),0 3px 8px rgba(255,214,10,.15)}
+.push.charging{animation:shake .08s infinite}
+@keyframes shake{0%{translate:0 0}25%{translate:.6px -.4px}50%{translate:-.5px .5px}75%{translate:.4px .3px}}
+
+/* ---------- keycaps ---------- */
+.key{width:96px;height:96px;border-radius:16px;background:var(--cap);display:flex;flex-direction:column;justify-content:space-between;padding:12px;
+  box-shadow:0 6px 0 var(--cap-edge),inset 0 0 0 1px var(--edge);transition:transform .05s,box-shadow .05s}
+.key b{font:900 22px/1 var(--dot);letter-spacing:.04em;transition:color .1s}
+.key span{font:10px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.key:hover b{color:var(--acc-text)}
+.key.down{transform:translateY(5px);box-shadow:0 1px 0 var(--cap-edge),inset 0 0 0 1px var(--edge)}
+
+/* ---------- cursor ---------- */
+#cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--acc);pointer-events:none;z-index:99;display:none;
+  transition:width .16s,height .16s,margin .16s,background .16s,border-color .16s;border:1.5px solid transparent}
+#cur.hot{width:36px;height:36px;margin:-18px 0 0 -18px;background:transparent;border-color:var(--acc)}
+#cur.down{width:24px;height:24px;margin:-12px 0 0 -12px}
+@media (pointer:fine){ #cur{display:block} }
+
+@media (prefers-reduced-motion:reduce){ .blink{animation:none} .push.charging{animation:none} }

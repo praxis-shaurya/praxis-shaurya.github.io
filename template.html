@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 1. Change the title and description -->
+<title>Page title — Shaurya Dubey</title>
+<meta name="description" content="One line about this page.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Doto:wght@900&family=Inter+Tight:wght@400;500;800&family=Noto+Sans+Devanagari:wght@700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/sd.css">
+<!-- 2. Point this at your page's own CSS file (copy template.css to start) -->
+<link rel="stylesheet" href="assets/css/template.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar mono"><a href="index.html">← SD-007 · Shaurya <span class="deva">शौर्य</span></a><span>Project 0X</span></div>
+
+  <!-- The device: a small dot-matrix header. The text it shows is set in the page's JS file. -->
+  <div class="device">
+    <span class="tape t1">your tape label</span>
+    <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+    <div class="strip">
+      <span class="lockup"><i class="led on blink"></i>PROJECT NAME</span>
+      <span class="mono">status · whatever</span>
+    </div>
+    <div class="screen"><canvas id="dm" aria-label="Dot-matrix display"></canvas><div class="flash" id="flash"></div></div>
+    <div class="caption"><span class="mono" id="cap">caption under the screen</span><span class="mono">poke the dots</span></div>
+  </div>
+
+  <h1>Page heading</h1>
+  <p class="sub">One or two lines saying what this is.</p>
+
+  <!-- 3. Copy a section block for each part of the page -->
+  <section>
+    <h2><i class="led on"></i>SECTION</h2>
+    <p>Body text goes here.</p>
+    <p class="dim">A quieter second line.</p>
+  </section>
+
+  <section>
+    <h2><i class="led on"></i>LINKS</h2>
+    <div class="keys">
+      <a class="key" href="https://github.com/praxis-shaurya" target="_blank" rel="noopener"><b>CODE</b><span>Source</span></a>
+      <a class="key" href="index.html"><b>HOME</b><span>SD-007</span></a>
+    </div>
+  </section>
+
+  <footer class="mono"><a href="index.html">← back to SD-007</a><span>Shaurya <span class="deva">शौर्य</span> · Bareilly</span></footer>
+</div>
+
+<script src="assets/js/sd.js"></script>
+<!-- 4. Point this at your page's own JS file (copy template.js to start) -->
+<script src="assets/js/template.js"></script>
+</body>
+</html>

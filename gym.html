@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym energy module — Shaurya Dubey</title>
+<meta name="description" content="A 3D-printed retrofit that turns gym machines into generators. Spin the wheel to power this page.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Doto:wght@900&family=Inter+Tight:wght@400;500;800&family=Noto+Sans+Devanagari:wght@700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/sd.css">
+<link rel="stylesheet" href="assets/css/gym.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar mono"><a href="index.html">← SD-007 · Shaurya <span class="deva">शौर्य</span></a><span>Project 01</span><span class="kiosk-note">Spin the wheel ↓</span></div>
+
+  <!-- ================= RIG ================= -->
+  <div class="device">
+    <span class="tape t1">test rig · do not unplug</span>
+    <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+    <div class="strip">
+      <span class="lockup"><i class="led" id="pwrLed"></i>ENERGY RIG</span>
+      <span class="mono" id="state">Unpowered</span>
+    </div>
+    <div class="rig">
+      <div>
+        <div class="screen"><canvas id="dm" aria-label="Energy generated on this page"></canvas><div class="flash" id="flash"></div></div>
+        <div class="caption"><span class="mono" id="cap">spin the wheel · or just move</span><span class="mono" id="online">0 / 6 online</span></div>
+        <div class="meter">
+          <div class="bars" id="bars" aria-hidden="true"></div>
+          <div class="stats">
+            <div class="stat"><span class="mono">Watts</span><b id="watts">0.00</b></div>
+            <div class="stat"><span class="mono">Joules</span><b id="joules">0.00</b></div>
+          </div>
+          <button class="tog bypass" id="bypass" aria-pressed="false" title="Power everything at once"><span class="top mono"><i class="led"></i>Bypass</span><span class="slot"><i class="lever"></i></span></button>
+        </div>
+      </div>
+      <div class="wheelbox">
+        <span class="marker m1">grab &amp; spin ↻</span>
+        <canvas id="wheel" aria-label="Freewheel. Drag clockwise to spin it and generate energy." role="img"></canvas>
+        <div class="row2"><span class="mono" id="rpm">0 rpm</span><span class="mono" id="peak">peak 0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h1>Gym energy module</h1>
+  <p class="sub">A cheap, 3D-printed retrofit that turns the work people already do in a gym into electricity.</p>
+
+  <!-- data-need = joules required to bring the section online -->
+  <section class="cell" data-need="0.5">
+    <h2><i class="led"></i>THE IDEA</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p>Every rep in a gym lifts a weight and drops it again. All that work turns into heat and noise. The module catches some of it and turns it into electricity.</p>
+      <p class="dim">The wheel up there works the same way: your spin is the workout, the page is the load.</p>
+    </div>
+  </section>
+
+  <section class="cell" data-need="1.5">
+    <h2><i class="led"></i>V1 · STATE WINNER</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p>The first version retrofitted generators onto two ordinary gym machines and pulled real power out of real workouts. It won at state level.</p>
+      <p class="dim">It worked, but it needed parts made for one specific machine. That's the problem v2 solves.</p>
+    </div>
+  </section>
+
+  <section class="cell" data-need="3.5">
+    <h2><i class="led"></i>V2 · UNIVERSAL</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p>One low-cost, 3D-printed module that attaches to most cable machines. Swappable heads let the same unit fit a gym bike.</p>
+      <p>A cable moves back and forth, but a generator wants to spin one way. A mechanical two-way to one-way converter fixes that, so every pull and every release both count. It's the same trick as the freewheel you just spun: drive one way, coast the other.</p>
+      <p class="dim">The idea of gym power isn't new. Making it one cheap part that fits almost any machine is.</p>
+    </div>
+  </section>
+
+  <section class="cell" data-need="6.5">
+    <h2><i class="led"></i>THE GOAL</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p>First: power the gym's own lights, and keep up as more people show up.</p>
+      <p class="dim">Later: exercise equipment designed from scratch to generate power, more efficient than anything on the market.</p>
+    </div>
+  </section>
+
+  <section class="cell" data-need="11">
+    <h2><i class="led"></i>YOUR WORKOUT</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <div class="result">
+        <p class="big" id="ledTime">—</p>
+        <p id="resultLine">That's what you generated on this page.</p>
+        <p class="dim">Now picture a full gym at 6 pm.</p>
+      </div>
+      <p class="mono note">Simulated: the wheel's generator makes about 0.0035·ω² W, cursor travel adds a little. Real figures from the module go here once v2 is on the bench.</p>
+    </div>
+  </section>
+
+  <section class="cell" data-need="25" id="demoCell">
+    <h2><i class="led"></i>LIVE DEMO</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J · keep spinning</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <div class="video" id="video">
+        <!-- When the clip is ready: put demo.mp4 next to this page (or set DEMO_YOUTUBE in the script) and delete the "soon" block below. -->
+        <video id="demo" controls playsinline muted preload="none"></video>
+        <div class="soon" id="soon">
+          <canvas id="soonDots" aria-label="Coming soon"></canvas>
+          <p class="mono">Live demo clip · coming soon</p>
+        </div>
+      </div>
+      <p class="dim" style="margin-top:14px">You powered this far. The real thing is on the bench right now.</p>
+    </div>
+  </section>
+
+  <footer class="mono"><a href="index.html">← back to SD-007</a><span>Shaurya <span class="deva">शौर्य</span> · Bareilly</span></footer>
+</div>
+
+<button class="mini" id="mini" aria-label="Spin the wheel"><canvas id="wheel2"></canvas><span class="j" id="miniJ">0.00 J</span></button>
+
+<script src="assets/js/sd.js"></script>
+<script src="assets/js/gym.js"></script>
+</body>
+</html>
