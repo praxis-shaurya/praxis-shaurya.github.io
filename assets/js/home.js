@@ -4,7 +4,7 @@
 // The NOW position on the knob: a live countdown to your next milestone.
 // date is 'YYYY-MM-DD'. Leave it '' (or let it pass) and the screen shows `after` instead.
 const NOW = {
-  date: '2026-12-14',                          // RBVP exhibit
+  date: '2026-12-18',                          // RBVP exhibit
   caption: 'rbvp nationals · gym energy module v2',
   tickBelow: 3,                                // days left when the live hh:mm:ss countdown kicks in
   after: ['V2', 'on the bench · gym energy module v2']
