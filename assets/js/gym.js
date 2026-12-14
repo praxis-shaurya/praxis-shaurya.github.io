@@ -16,6 +16,8 @@ const bars = $('#bars'); const NB = 22;
 for (let i = 0; i < NB; i++) bars.appendChild(document.createElement('i'));
 const barEls = [...bars.children];
 const cells = [...document.querySelectorAll('.cell')];
+const rectCell = $('#sim').closest('.cell');
+$('#online').textContent = `0 / ${cells.length} online`;
 cells.forEach(c => c.querySelector('.need').textContent = (+c.dataset.need) % 1 ? (+c.dataset.need).toFixed(1) : c.dataset.need);
 
 /* ---------- energy from the cursor (small) ---------- */
@@ -173,6 +175,126 @@ const motor = (() => {
   };
 })();
 
+/* ================= live model: the mechanical full-wave rectifier ================= */
+const rect = (() => {
+  const svg = $('#simSvg'); if (!svg) return { tick(){} };
+  const NS = 'http://www.w3.org/2000/svg';
+  // a simple involute-ish gear outline: z teeth, outer radius r
+  function gearPath(z, r){
+    const d = Math.max(3, r * .16), rf = r - d, st = Math.PI * 2 / z;
+    const P = (R, a) => `${(R * Math.cos(a)).toFixed(2)} ${(R * Math.sin(a)).toFixed(2)}`;
+    let s = `M${P(rf, -st * .5)}`;
+    for (let i = 0; i < z; i++) {
+      const c = i * st;
+      s += ` A${rf} ${rf} 0 0 1 ${P(rf, c - st * .25)} L${P(r, c - st * .12)} A${r} ${r} 0 0 1 ${P(r, c + st * .12)} L${P(rf, c + st * .25)} A${rf} ${rf} 0 0 1 ${P(rf, c + st * .5)}`;
+    }
+    return s + 'Z';
+  }
+  const g = (x, y, z, r, cls, id, hub = .3) =>
+    `<g transform="translate(${x} ${y})"><g id="${id}"><path class="gear ${cls}" d="${gearPath(z, r)}"/><circle r="${r * hub}" fill="#050505" stroke="#555"/><line x1="0" y1="0" x2="0" y2="${-r * .7}" stroke="#ffd60a" stroke-width="2"/></g></g>`;
+  $('#simLanes').innerHTML = `
+    <line class="cable" id="cable" x1="34" y1="8" x2="34" y2="262"/>
+    <path class="lane" id="laneA" d="M100 112 C120 70 130 66 150 66 M250 66 L300 66 M330 66 C380 66 395 100 412 116"/>
+    <path class="lane" id="laneB" d="M100 158 C120 200 130 204 150 204 M250 204 L296 204"/>
+    <path class="lane" id="laneB2" d="M364 204 C390 204 400 170 414 154"/>
+    <path class="lane" id="laneF" d="M478 135 L500 135"/>
+    <g transform="translate(78 135)"><g id="roller"><circle r="30" fill="#141414" stroke="#d9d9d9" stroke-width="1.2"/><circle r="22" fill="none" stroke="#3a3a3a" stroke-dasharray="3 4"/><circle r="6" fill="#050505" stroke="#555"/><line x1="0" y1="0" x2="0" y2="-24" stroke="#ffd60a" stroke-width="2"/></g></g>
+    <text x="52" y="186">roller</text>
+    <rect class="box" id="boxA" x="150" y="46" width="100" height="40" rx="8"/><circle class="lamp" id="lampA" cx="166" cy="66" r="5"/><text x="178" y="70" id="txtA">clutch A</text>
+    <rect class="box" id="boxB" x="150" y="184" width="100" height="40" rx="8"/><circle class="lamp" id="lampB" cx="166" cy="204" r="5"/><text x="178" y="208" id="txtB">clutch B</text>
+    ${g(316, 66, 14, 16, '', 'gA')}<text x="292" y="40">33:33</text>
+    <g id="idlerWrap">${g(330, 204, 16, 22, '', 'gI')}<text x="306" y="246" id="txtI">idler 20t</text></g>
+    ${g(446, 135, 24, 34, 'y', 'gO')}<text x="414" y="192">output</text>
+    ${g(556, 135, 30, 56, '', 'gF', .18)}<text x="520" y="214">flywheel ×3</text>
+    <rect class="handle" id="handle" x="22" y="121" width="24" height="28" rx="6"/>
+    <text x="52" y="22">pull ↓</text>`;
+  const el = id => svg.getElementById ? svg.getElementById(id) : svg.querySelector('#' + id);
+  const R = { roller: el('roller'), gA: el('gA'), gI: el('gI'), gO: el('gO'), gF: el('gF'), handle: el('handle'), cable: el('cable'),
+    laneA: el('laneA'), laneB: el('laneB'), laneB2: el('laneB2'), laneF: el('laneF'), boxA: el('boxA'), boxB: el('boxB'),
+    lampA: el('lampA'), lampB: el('lampB'), idlerWrap: el('idlerWrap'), txtA: el('txtA'), txtB: el('txtB') };
+
+  // state
+  const st = { p: 0, v: 0, t: 0, auto: !reduce, idler: true, drag: false, lastP: 0, aR: 0, aO: 0, aF: 0, fw: 0, lockA: false, lockB: false, visible: true };
+  const tAuto = $('#tAuto'), tIdler = $('#tIdler'), mode = $('#simMode');
+  const paint = (b, on) => { b.setAttribute('aria-pressed', on); b.querySelector('.led').classList.toggle('on', on); };
+  paint(tAuto, st.auto); paint(tIdler, st.idler);
+  const flipSnd = () => { click({ f: 3800, len: .018, vol: .4 }); setTimeout(() => click({ f: 2200, len: .03, thump: 180, tv: .25 }), 35); buzz(10); };
+  tAuto.addEventListener('click', () => { st.auto = !st.auto; paint(tAuto, st.auto); flipSnd(); });
+  tIdler.addEventListener('click', () => { st.idler = !st.idler; paint(tIdler, st.idler); mode.textContent = st.idler ? 'full-wave' : 'half-wave'; flipSnd(); });
+
+  // drag the cable handle
+  const toSvgY = e => { const r = svg.getBoundingClientRect(); return (e.clientY - r.top) * 270 / r.height; };
+  const toSvgX = e => { const r = svg.getBoundingClientRect(); return (e.clientX - r.left) * 640 / r.width; };
+  svg.addEventListener('pointerdown', e => {
+    if (toSvgX(e) > 130) return;
+    e.preventDefault(); svg.setPointerCapture(e.pointerId);
+    st.drag = true; if (st.auto) { st.auto = false; paint(tAuto, false); }
+  });
+  svg.addEventListener('pointermove', e => { if (st.drag) st.p = Math.max(-1, Math.min(1, (toSvgY(e) - 135) / 95)); });
+  const up = () => { st.drag = false; };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  new IntersectionObserver(es => st.visible = es[0].isIntersecting).observe(svg);
+
+  // trace
+  const cv = $('#simWave'), N = 600, buf = { v: new Float32Array(N), d: new Float32Array(N), f: new Float32Array(N), i: 0 };
+  let cw = 0, ch = 0, cdpr = 1;
+  function sizeWave(){ cdpr = Math.min(devicePixelRatio || 1, 2); cw = cv.offsetWidth; ch = cv.offsetHeight; cv.width = cw * cdpr; cv.height = ch * cdpr; }
+  sizeWave(); addEventListener('resize', sizeWave);
+  function drawWave(){
+    const c = cv.getContext('2d'); c.setTransform(cdpr, 0, 0, cdpr, 0, 0); c.clearRect(0, 0, cw, ch);
+    const mid = ch * .55, amp = ch * .38;
+    c.strokeStyle = '#1c1c1c'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, mid); c.lineTo(cw, mid); c.stroke();
+    const line = (arr, col, w) => {
+      c.strokeStyle = col; c.lineWidth = w; c.beginPath();
+      for (let k = 0; k < N; k++) {
+        const x = k / (N - 1) * cw, y = mid - Math.max(-1.2, Math.min(1.2, arr[(buf.i + k) % N])) * amp;
+        k ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      c.stroke();
+    };
+    line(buf.v, '#6a6a6a', 1.5); line(buf.d, '#ffd60a', 2); line(buf.f, '#f2f2f2', 1.5);
+    c.fillStyle = '#6a6a6a'; c.font = '10px "Space Mono", monospace';
+    c.fillText('+', 6, mid - amp + 4); c.fillText('−', 6, mid + amp);
+  }
+
+  const VMAX = 2.4;
+  return {
+    tick(dt, live){
+      if (!st.visible || !live) return;
+      st.t += dt;
+      if (st.auto) st.p = Math.sin(st.t * 2.4);
+      const raw = (st.p - st.lastP) / Math.max(dt, .001); st.lastP = st.p;
+      st.v += (raw - st.v) * Math.min(1, dt * 18);
+      const v = st.v / VMAX;                                   // -1..1, + = pull
+      const lockA = v > .03, lockB = st.idler && v < -.03;
+      const drive = lockA ? v : lockB ? -v : 0;               // always >= 0: one-way output
+      if (drive >= st.fw) st.fw = drive; else st.fw = Math.max(0, st.fw - (.18 + .25 * st.fw) * dt);
+      st.aR += v * dt * 260; st.aO += drive * dt * 260; st.aF += st.fw * dt * 780;
+      if (st.drag) add(.12 * st.fw * st.fw * dt);              // only your pulls feed the page
+      if (st.drag && (lockA !== st.lockA || lockB !== st.lockB) && (lockA || lockB)) click({ f: 4600, len: .006, vol: .12 });
+      st.lockA = lockA; st.lockB = lockB;
+
+      // draw the model
+      const hy = 135 + st.p * 95;
+      R.handle.setAttribute('y', hy - 14);
+      R.cable.style.strokeDashoffset = (-st.p * 95).toFixed(1);
+      R.roller.setAttribute('transform', `rotate(${st.aR.toFixed(1)})`);
+      R.gA.setAttribute('transform', `rotate(${(-st.aO * 1.1).toFixed(1)})`);
+      R.gO.setAttribute('transform', `rotate(${st.aO.toFixed(1)})`);
+      R.gF.setAttribute('transform', `rotate(${(-st.aF * .6).toFixed(1)})`);
+      R.gI.setAttribute('transform', st.idler ? `rotate(${(-st.aO * 1.5).toFixed(1)})` : '');
+      R.idlerWrap.setAttribute('transform', st.idler ? '' : 'translate(0 -16)');
+      R.idlerWrap.style.opacity = st.idler ? 1 : .45;
+      [R.laneA, R.boxA, R.lampA, R.txtA].forEach(n => n.classList.toggle(n === R.txtA ? 'lbl-on' : 'on', lockA));
+      [R.laneB, R.laneB2, R.boxB, R.lampB, R.txtB].forEach(n => n.classList.toggle(n === R.txtB ? 'lbl-on' : 'on', lockB));
+      R.laneF.classList.toggle('on', st.fw > .05);
+
+      buf.v[buf.i] = v; buf.d[buf.i] = drive; buf.f[buf.i] = st.fw; buf.i = (buf.i + 1) % N;
+      drawWave();
+    }
+  };
+})();
+
 /* ================= main loop ================= */
 let shown = '', lastT = performance.now(), lastDisp = 0;
 const fmt = j => j < 10 ? j.toFixed(2) : j < 100 ? j.toFixed(1) : Math.round(j) + '';
@@ -194,6 +316,7 @@ function tick(t){
   if (wheel.toothAcc >= 1) { wheel.toothAcc = 0; }
 
   drawWheel(W1, d1); if (mini.classList.contains('show')) drawWheel(W2, d2);
+  rect.tick(dt, rectCell.classList.contains('live'));
 
   // meters
   power += ((recent / dt) - power) * Math.min(1, dt * 5); recent = 0;

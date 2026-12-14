@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gym energy module — Shaurya Dubey</title>
-<meta name="description" content="A 3D-printed retrofit that turns gym machines into generators. Spin the wheel to power this page.">
+<title>Universal Gym Energy Module — Shaurya Dubey</title>
+<meta name="description" content="One 3D-printed module that clamps onto gym machines and turns both strokes of every rep into one-way flywheel rotation, using a purely mechanical full-wave rectifier.">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Doto:wght@900&family=Inter+Tight:wght@400;500;800&family=Noto+Sans+Devanagari:wght@700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -27,7 +30,7 @@
     <div class="rig">
       <div>
         <div class="screen"><canvas id="dm" aria-label="Energy generated on this page"></canvas><div class="flash" id="flash"></div></div>
-        <div class="caption"><span class="mono" id="cap">spin the wheel · or just move</span><span class="mono" id="online">0 / 6 online</span></div>
+        <div class="caption"><span class="mono" id="cap">spin the wheel · or just move</span><span class="mono" id="online">0 online</span></div>
         <div class="meter">
           <div class="bars" id="bars" aria-hidden="true"></div>
           <div class="stats">
@@ -45,49 +48,194 @@
     </div>
   </div>
 
-  <h1>Gym energy module</h1>
-  <p class="sub">A cheap, 3D-printed retrofit that turns the work people already do in a gym into electricity.</p>
+  <!-- ================= HERO (always visible) ================= -->
+  <header class="hero">
+    <p class="mono kicker"><i class="led on blink"></i>Exhibiting at RBVP · 14 Dec 2026</p>
+    <h1>Universal gym energy module</h1>
+    <p class="sub">One module. Every machine. Both strokes of every rep spin the same flywheel.</p>
+    <div class="specs">
+      <div><span class="mono">Fits</span><b>Cable machines + exercise bikes</b></div>
+      <div><span class="mono">Captures</span><b>Both the pull and the return</b></div>
+      <div><span class="mono">Speed-up</span><b>3× at the flywheel</b></div>
+    </div>
+    <figure class="plate hero-plate">
+      <span class="tape tp">fig. 1 · cad render</span>
+      <img src="assets/img/gym/module.jpg" alt="CAD render of the module: a blue base rail, a green core with a large gear and purple flywheel, and an orange cable head with a vertical gym cable running through its rollers" width="959" height="889">
+      <figcaption class="mono">The module with the cable head docked on the core. Every part is 3D-printed.</figcaption>
+    </figure>
+    <p class="mono hint-gate">The rest of this page runs on you. Spin the wheel, scroll, or flip Bypass.</p>
+  </header>
 
   <!-- data-need = joules required to bring the section online -->
-  <section class="cell" data-need="0.5">
-    <h2><i class="led"></i>THE IDEA</h2>
+
+  <!-- ================= 01 PROBLEM ================= -->
+  <section class="cell" data-need="0.3">
+    <h2><i class="led"></i>01 · THE PROBLEM</h2>
     <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
     <div class="body">
-      <p>Every rep in a gym lifts a weight and drops it again. All that work turns into heat and noise. The module catches some of it and turns it into electricity.</p>
-      <p class="dim">The wheel up there works the same way: your spin is the workout, the page is the load.</p>
+      <p>Every repetition on a gym machine and every turn of a gym bike turns muscle work into heat, lost in weight stacks, brake pads and friction. Almost none of it is captured.</p>
+      <p>Energy-generating gym equipment does exist, but only as complete replacement machines, each built for one exercise. My state-level model had the same limit: a separate device for every machine.</p>
+      <p class="dim">Cable machines add a second problem. The cable reverses on every stroke, so anything it drives keeps stopping and restarting.</p>
     </div>
   </section>
 
+  <!-- ================= 02 ANATOMY ================= -->
+  <section class="cell" data-need="0.8">
+    <h2><i class="led"></i>02 · ONE CORE, SWAPPABLE HEADS</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p>Instead of a new machine for every exercise, one module clamps onto the machines a gym already has. A fixed core holds the flywheel; heads that fit different machines swap in and out by hand.</p>
+      <ol class="parts">
+        <li><span class="pn">A</span><div><b>Base</b><p>A rail plate with a V-adapter underneath. Two straps fix it to any machine's upright post.</p></div></li>
+        <li><span class="pn">B</span><div><b>Core</b><p>Two walls carrying a 60-tooth gear and the generator shaft with its flywheel. It never moves.</p></div></li>
+        <li><span class="pn">C</span><div><b>Cable head</b><p>Grips the gym cable and turns its back-and-forth motion into one-way rotation.</p></div></li>
+        <li><span class="pn">D</span><div><b>Bike head</b><p>A swing arm whose wheel presses on an exercise bike's flywheel.</p></div></li>
+      </ol>
+      <p class="dim">Each head slides onto a dovetail rail and locks with one thumbscrew. A jaw coupling engages the core automatically, so torque goes through but the heads still swap by hand.</p>
+    </div>
+  </section>
+
+  <!-- ================= 03 RECTIFIER ================= -->
   <section class="cell" data-need="1.5">
-    <h2><i class="led"></i>V1 · STATE WINNER</h2>
+    <h2><i class="led"></i>03 · A MECHANICAL RECTIFIER</h2>
     <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
     <div class="body">
-      <p>The first version retrofitted generators onto two ordinary gym machines and pulled real power out of real workouts. It won at state level.</p>
-      <p class="dim">It worked, but it needed parts made for one specific machine. That's the problem v2 solves.</p>
+      <p>Inside the cable head, a spring-loaded idler roller pinches the cable into a V-grooved drive roller. The groove wedges the cable, so it grips harder the more you pull. The drive roller spins one way on the pull and the other way on the return.</p>
+      <p>On the input shaft sit two <b>one-way roller clutches</b>, facing opposite ways. Small rollers sit on 12° ramps: turned one way they wedge and lock, turned the other way they roll free.</p>
+      <div class="strokes">
+        <div><span class="mono">Pull stroke</span><p><b>Clutch A locks</b> and drives the output shaft directly through a pair of 33-tooth gears. Clutch B slips.</p></div>
+        <div><span class="mono">Return stroke</span><p><b>Clutch B locks</b> and drives through a 20-tooth <b>idler gear</b>, which flips the direction back. Clutch A slips.</p></div>
+      </div>
+      <p>Either way, the output turns the same direction. It's the mechanical version of a diode bridge, the circuit that turns AC into DC. Try it:</p>
+
+      <!-- live model -->
+      <div class="sim" id="sim">
+        <div class="sim-top"><span class="mono">Live model · cable head</span><span class="mono" id="simMode">full-wave</span></div>
+        <svg id="simSvg" viewBox="0 0 640 270" role="img" aria-label="Animated model: a cable turns a drive roller; clutch A or clutch B locks depending on direction; the output gear and flywheel always turn the same way.">
+          <g id="simLanes"></g>
+        </svg>
+        <canvas id="simWave" aria-label="Trace of cable speed, output shaft speed and flywheel speed"></canvas>
+        <div class="legend mono"><span><i class="sw sw-in"></i>cable · AC</span><span><i class="sw sw-out"></i>output shaft · DC</span><span><i class="sw sw-fly"></i>flywheel</span></div>
+        <div class="sim-ctl">
+          <button class="tog" id="tAuto" aria-pressed="true"><span class="top mono"><i class="led on"></i>Auto pull</span><span class="slot"><i class="lever"></i></span></button>
+          <button class="tog" id="tIdler" aria-pressed="true"><span class="top mono"><i class="led on"></i>Idler gear</span><span class="slot"><i class="lever"></i></span></button>
+          <p class="mono sim-help">Drag the yellow handle up and down to pull the cable yourself. Switch the idler off for half-wave: only the pull drives, and the flywheel sags between strokes.</p>
+        </div>
+      </div>
+
+      <figure class="plate">
+        <span class="tape tp">fig. 2 · exploded view</span>
+        <img src="assets/img/gym/cable-head-exploded.jpg" alt="Exploded view of the cable head: pink clutch gears A (33 teeth) and B (30 teeth) on the lower input rod, gold 33- and 30-tooth gears on the upper output rod, and a grey 20-tooth idler gear between, held by two orange plates, with the drive roller and idler roller at the front" width="1200" height="859" loading="lazy">
+        <figcaption class="mono">The cable head pulled apart. Pink: the two clutch gears, facing opposite ways. Gold: the output gears. Grey: the idler that flips the return stroke.</figcaption>
+      </figure>
     </div>
   </section>
 
+  <!-- ================= 04 BIKE HEAD ================= -->
+  <section class="cell" data-need="2.5">
+    <h2><i class="led"></i>04 · THE BIKE HEAD</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p>Swap the cable head for the bike head and the same core runs off an exercise bike. A swing arm, pulled by a band, presses a wheel onto the bike's own flywheel. That wheel drives a 20-tooth gear into a 40-tooth gear on the output shaft.</p>
+      <p class="dim">A bike only turns one way, so this head needs no rectifier. Through 20:40 and then the core's 60:20, the module's flywheel turns at 1.5× the wheel's speed.</p>
+      <figure class="plate">
+        <span class="tape tp">fig. 3 · bike head</span>
+        <img src="assets/img/gym/bike-head.jpg" alt="The bike head seen from the front-left: a black wheel on a swing arm, a 20-tooth gear driving a 40-tooth gear, an orange head sled and front plate, with an arm peg and a band anchor" width="1200" height="936" loading="lazy">
+        <figcaption class="mono">The swing arm presses the wheel onto the bike's flywheel.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 05 NUMBERS ================= -->
   <section class="cell" data-need="3.5">
-    <h2><i class="led"></i>V2 · UNIVERSAL</h2>
+    <h2><i class="led"></i>05 · THE NUMBERS</h2>
     <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
     <div class="body">
-      <p>One low-cost, 3D-printed module that attaches to most cable machines. Swappable heads let the same unit fit a gym bike.</p>
-      <p>A cable moves back and forth, but a generator wants to spin one way. A mechanical two-way to one-way converter fixes that, so every pull and every release both count. It's the same trick as the freewheel you just spun: drive one way, coast the other.</p>
-      <p class="dim">The idea of gym power isn't new. Making it one cheap part that fits almost any machine is.</p>
+      <div class="bigs">
+        <div><b>3×</b><span class="mono">flywheel speed</span><p>The core's 60-tooth gear drives a 20-tooth gear. Speed ratio = driver teeth ÷ driven teeth = 60 ÷ 20.</p></div>
+        <div><b>9×</b><span class="mono">stored energy</span><p>A flywheel stores E = ½Iω². Energy grows with the square of speed, so 3× the speed stores 9× the energy in the same flywheel.</p></div>
+        <div><b>24</b><span class="mono">turns per metre</span><p>Every metre of cable spins the flywheel about 24 times.</p></div>
+        <div><b>1.5×</b><span class="mono">from the bike</span><p>20:40, then 60:20. The flywheel turns at 1.5× the bike wheel's speed.</p></div>
+      </div>
+      <p class="dim">Between strokes both clutches slip, so the flywheel coasts freely. It also smooths the pulsing input into steady rotation, the same job a capacitor does after a rectifier.</p>
     </div>
   </section>
 
-  <section class="cell" data-need="6.5">
-    <h2><i class="led"></i>THE GOAL</h2>
+  <!-- ================= 06 SCIENCE ================= -->
+  <section class="cell" data-need="5">
+    <h2><i class="led"></i>06 · THE SCIENCE</h2>
     <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
     <div class="body">
-      <p>First: power the gym's own lights, and keep up as more people show up.</p>
+      <ol class="sci">
+        <li><b>Work and energy.</b> Muscle work on the cable or pedals becomes the flywheel's rotational kinetic energy.</li>
+        <li><b>Friction drive and the wedge effect.</b> The V-groove wedges the cable, raising the normal force and with it the grip.</li>
+        <li><b>Overrunning roller clutch.</b> Rollers on 12° ramps lock one way and free-wheel the other.</li>
+        <li><b>Mechanical full-wave rectification.</b> Two opposite clutches plus an idler gear: one-way output from two-way input.</li>
+        <li><b>Gear trains.</b> Speed ratio = teeth on the driving gear ÷ teeth on the driven gear.</li>
+        <li><b>Flywheel storage.</b> E = ½Iω²; the flywheel also evens out the pulses.</li>
+        <li><b>Modular coupling.</b> A dovetail rail locates each head; a jaw coupling carries torque yet lets heads swap by hand.</li>
+        <li><b>Electromagnetic induction</b> <span class="mono tagnext">next stage</span>. The flywheel shaft is the generator shaft. A dynamo fitted there turns stored rotation into electricity, by Faraday's law.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 07 BUILD ================= -->
+  <section class="cell" data-need="6.5">
+    <h2><i class="led"></i>07 · BUILT FROM</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p>Every part was designed as one parametric CAD model in OpenSCAD and printed in PLA, with 4 walls and 40% infill for gears and couplings. Everything fits a 200 × 200 mm print bed.</p>
+      <ul class="bom">
+        <li><span>PLA filament</span><span class="mono">&lt; 1 kg</span><span class="dim">base, adapter, core, both heads, gears, clutches, rollers, flywheel</span></li>
+        <li><span>608 ball bearings</span><span class="mono">15</span><span class="dim">every rotating shaft</span></li>
+        <li><span>M8 bolts, cut to length</span><span class="mono">6</span><span class="dim">seven shafts</span></li>
+        <li><span>M8 nuts</span><span class="mono">6 + 6</span><span class="dim">locking shafts; six more as flywheel weights</span></li>
+        <li><span>M5 bolt + wing nut</span><span class="mono">1</span><span class="dim">locks a head onto the base</span></li>
+        <li><span>M4 bolts</span><span class="mono">3</span><span class="dim">band anchor, pegs, idler spring screw</span></li>
+        <li><span>Ballpoint-pen spring</span><span class="mono">1</span><span class="dim">presses the idler roller onto the cable</span></li>
+        <li><span>25 mm straps</span><span class="mono">2</span><span class="dim">fix the module to a machine post</span></li>
+      </ul>
+      <p class="dim">No power supply. No electronics. Tools: a 3D printer, a hacksaw, a file, a hand drill and two 13 mm spanners.</p>
+    </div>
+  </section>
+
+  <!-- ================= 08 EXPERIMENT ================= -->
+  <section class="cell" data-need="8">
+    <h2><i class="led"></i>08 · THE EXPERIMENT</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p><b>Hypothesis:</b> capturing both strokes keeps the flywheel spinning longer than capturing one.</p>
+      <p>The idler gear sits in a keyhole slot. At the bottom of the slot both strokes drive: full-wave. Slide it 10 mm up and it leaves mesh, so only the pull drives: half-wave. Same machine, one variable changed. You can flip the same switch in the live model above.</p>
+      <dl class="vars">
+        <dt class="mono">Changed</dt><dd>Rectifier mode: full-wave or half-wave</dd>
+        <dt class="mono">Measured</dt><dd>Flywheel coast time after the last pull, by stopwatch</dd>
+        <dt class="mono">Kept fixed</dt><dd>10 pulls, the same pull length, the same return weight</dd>
+      </dl>
+      <!-- Fill these in after testing. Replace the — with your numbers. -->
+      <div class="results">
+        <div class="rh mono"><span>Average of 3 trials</span><span>Full-wave</span><span>Half-wave</span></div>
+        <div><span>Coast time after 10 pulls</span><b class="tbd">—</b><b class="tbd">—</b></div>
+        <div><span>Strokes that drive the flywheel</span><b>Both</b><b>Pull only</b></div>
+        <div><span>Time to swap cable head → bike head</span><b class="tbd">—</b><b>—</b></div>
+      </div>
+      <p class="mono note">Results go up after testing at RBVP.</p>
+    </div>
+  </section>
+
+  <!-- ================= 09 NEXT ================= -->
+  <section class="cell" data-need="10">
+    <h2><i class="led"></i>09 · WHERE IT GOES NEXT</h2>
+    <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
+    <div class="body">
+      <p><b>Generate electricity.</b> The flywheel shaft is already the generator shaft. A dynamo fitted there turns the stored rotation into power. The earlier state-level model already showed that step working.</p>
+      <p><b>Power the gym's own lights,</b> and keep up as more people show up.</p>
       <p class="dim">Later: exercise equipment designed from scratch to generate power, more efficient than anything on the market.</p>
     </div>
   </section>
 
-  <section class="cell" data-need="11">
-    <h2><i class="led"></i>YOUR WORKOUT</h2>
+  <!-- ================= 10 WORKOUT ================= -->
+  <section class="cell" data-need="13">
+    <h2><i class="led"></i>10 · YOUR WORKOUT</h2>
     <div class="gate mono"><span>needs <b class="need"></b> J</span><span class="track"><span class="fill"></span></span></div>
     <div class="body">
       <div class="result">
@@ -95,16 +243,17 @@
         <p id="resultLine">That's what you generated on this page.</p>
         <p class="dim">Now picture a full gym at 6 pm.</p>
       </div>
-      <p class="mono note">Simulated: the wheel's generator makes about 0.0035·ω² W, cursor travel adds a little. Real figures from the module go here once v2 is on the bench.</p>
+      <p class="mono note">Simulated: the wheel's generator makes about 0.0035·ω² W; the live model and cursor add a little. Real figures from the module go here once a dynamo is on the bench.</p>
     </div>
   </section>
 
+  <!-- ================= 11 DEMO ================= -->
   <section class="cell" data-need="25" id="demoCell">
-    <h2><i class="led"></i>LIVE DEMO</h2>
+    <h2><i class="led"></i>11 · LIVE DEMO</h2>
     <div class="gate mono"><span>needs <b class="need"></b> J · keep spinning</span><span class="track"><span class="fill"></span></span></div>
     <div class="body">
       <div class="video" id="video">
-        <!-- When the clip is ready: put demo.mp4 next to this page (or set DEMO_YOUTUBE in the script) and delete the "soon" block below. -->
+        <!-- When the clip is ready: set DEMO_YOUTUBE (or DEMO_MP4) at the top of assets/js/gym.js. -->
         <video id="demo" controls playsinline muted preload="none"></video>
         <div class="soon" id="soon">
           <canvas id="soonDots" aria-label="Coming soon"></canvas>
@@ -113,6 +262,18 @@
       </div>
       <p class="dim" style="margin-top:14px">You powered this far. The real thing is on the bench right now.</p>
     </div>
+  </section>
+
+  <section class="refs">
+    <h2><i class="led on"></i>REFERENCES</h2>
+    <ol class="mono">
+      <li>NCERT, Science, Class IX: Work and Energy</li>
+      <li>NCERT, Physics Part I, Class XI: System of Particles and Rotational Motion</li>
+      <li>NCERT, Physics Part I, Class XII: Electromagnetic Induction</li>
+      <li>NCERT, Physics Part II, Class XII: Semiconductor Electronics (full-wave rectifier)</li>
+      <li>Khurmi &amp; Gupta, Theory of Machines, S. Chand (gear trains and clutches)</li>
+      <li><a href="https://openscad.org/documentation.html" target="_blank" rel="noopener">OpenSCAD User Manual ↗</a></li>
+    </ol>
   </section>
 
   <footer class="mono"><a href="index.html">← back to SD-007</a><span>Shaurya <span class="deva">शौर्य</span> · Bareilly</span></footer>
